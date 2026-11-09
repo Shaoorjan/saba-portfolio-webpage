@@ -2030,6 +2030,80 @@ main {
   padding-left: 0.25rem;
 }
 
+/* --- In their words (project.html#in-their-words) ----------------------
+
+   Each statement is one cream .note card in a .voices__list, which replaces
+   that group's italic .voices__empty line once statements arrive:
+
+     <ul class="voices__list">
+       <li class="note voice">
+         <blockquote class="voice__quote"><p>…</p></blockquote>
+         <p class="voice__credit"><span class="voice__name">…</span>, role,
+           <a href="…" target="_blank" rel="noopener noreferrer">organization</a>,
+           month year</p>
+       </li>
+     </ul>
+   ----------------------------------------------------------------------- */
+
+.voices__empty { color: var(--muted); }
+
+.voices__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .voices__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.note.voice {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+
+/* Not the site's serif-italic blockquote: body font, no rule. */
+.voice__quote {
+  flex: 1 1 auto;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  border-left: 0;
+  color: var(--navy);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  font-style: normal;
+  line-height: 1.55;
+}
+
+/* The opening mark is decoration; the "/ ''" alt text keeps screen readers
+   from announcing it. */
+.voice__quote::before {
+  content: "\201C";
+  content: "\201C" / "";
+  display: block;
+  height: 1.75rem;
+  color: var(--coral-ink);
+  font-family: var(--serif);
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.voice__quote p { margin: 0 0 0.6rem; }
+
+.voice__credit {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.voice__name { color: var(--navy); font-weight: 600; }
+
 /* --- Note / callout ----------------------------------------------------- */
 
 .note {
