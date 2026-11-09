@@ -697,11 +697,28 @@ main {
   margin: 0 0 3.75rem calc((100% - var(--fig1-w)) / 2);
 }
 
+/* NPOpedia callout between the hero and Figure 1: the cream .note box at
+   Figure 1's width, so its edges line up with the figure below it. */
+.note.home-news {
+  --news-w: min(var(--wide-max), calc(100vw - 3rem));
+  width: var(--news-w);
+  max-width: none;
+  margin: 0 0 3.75rem calc((100% - var(--news-w)) / 2);
+}
+
+.home-news .eyebrow { margin-bottom: 0.35rem; }
+
+.home-news h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
 /* Below --page, main is already full width, so there is nothing to break out
    of; 100vw would also count a desktop scrollbar and pull the hero and
    Figure 1 off the header's left edge. */
 @media (max-width: 50rem) {
   .hero,
+  .note.home-news,
   .fig1-section {
     width: auto;
     margin-left: 0;
