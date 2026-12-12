@@ -23,6 +23,7 @@ as well as hosted.
 | `project.html` | The U.S. Nonprofit Safeguarding Crosswalk Project |
 | `baseline-2026.html` | Washington Safeguarding Baseline 2026 |
 | `contact.html` | Contact |
+| `updates.html` | Updates — the full list, newest first (the home page shows the three newest) |
 | `404.html` | Not-found page |
 | `assets/css/style.css` | The entire design system |
 | `assets/js/self-assessment.js` | Scoring for the self-assessment (nothing else) |
@@ -45,7 +46,7 @@ stay literally true. Never add analytics events to the indicators or the score.
 ## Analytics
 
 Google Analytics 4 (Measurement ID `G-36630T5V3N`) is live in the `<head>` of
-all nine pages — page views only. Never add event tracking to the
+all ten pages — page views only. Never add event tracking to the
 self-assessment's indicators or score; that page states explicitly that
 nothing is collected, and it has to stay true.
 

@@ -74,8 +74,8 @@
   --page-wide: 67rem;
   --toc-width: 13rem;
 
-  /* Outer width of the header bar and of the home page's hero and Figure 1,
-     which break out of --page. */
+  /* Outer width of the header bar and of the home page's hero, which break
+     out of --page. */
   --wide-max: 68.75rem;
 }
 
@@ -640,92 +640,29 @@ main {
   .fig5-mobile-list { display: none; }
 }
 
-/* --- Published-outputs strip (Website_Agent_Prompt brief, Part A/C4) ----- */
-
-/* Full-width relative to the page's own 50rem column (cancels main's side
-   padding) rather than the viewport — 100vw would overflow by the
-   scrollbar's width and cause horizontal scroll. This also keeps the band
-   inside the site's established column rhythm instead of stretching to the
-   true edge of very wide viewports. */
-.published-strip {
-  margin: -1.25rem -1.5rem 3.5rem;
-  background: var(--cream);
-  padding: 1.1rem 1.5rem;
-}
-
-.published-strip__inner {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
-
-@media (min-width: 56rem) {
-  .published-strip__inner { grid-template-columns: repeat(3, 1fr); }
-}
-
-.published-strip__item {
-  font-size: 0.85rem;
-  line-height: 1.45;
-}
-
-.published-strip__label {
-  display: block;
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.published-strip__desc {
-  display: block;
-  color: var(--muted);
-  margin: 0.15rem 0 0.3rem;
-}
-
-.published-strip__item a {
-  font-weight: 600;
-}
-
-/* --- Figure 1 (index.html) — the crosswalk at a glance -------------------
+/* --- Figure 1 (research.html) — the crosswalk at a glance ----------------
    Built from real text (October 2026 brief, Part B) in place of the old SVG,
    whose 7px labels were too small to read. Rows are <details>, so they open
-   with no JavaScript. The section is wider than main's 50rem column: its
-   width is capped at the viewport minus the usual 1.5rem gutters and it is
-   re-centered with a computed negative margin, so it never adds horizontal
-   scroll (unlike width: 100vw). */
-.fig1-section {
-  --fig1-w: min(var(--wide-max), calc(100vw - 3rem));
-  width: var(--fig1-w);
-  margin: 0 0 3.75rem calc((100% - var(--fig1-w)) / 2);
-}
-
-/* NPOpedia callout between the hero and Figure 1: the cream .note box at
-   Figure 1's width, so its edges line up with the figure below it. */
-.note.home-news {
-  --news-w: min(var(--wide-max), calc(100vw - 3rem));
-  width: var(--news-w);
-  max-width: none;
-  margin: 0 0 3.75rem calc((100% - var(--news-w)) / 2);
-}
-
-.home-news .eyebrow { margin-bottom: 0.35rem; }
-
-.home-news h2 {
-  margin: 0 0 0.5rem;
-  font-size: 1.3rem;
-}
+   with no JavaScript. */
 
 /* Below --page, main is already full width, so there is nothing to break out
-   of; 100vw would also count a desktop scrollbar and pull the hero and
-   Figure 1 off the header's left edge. */
+   of; 100vw would also count a desktop scrollbar and pull the hero off the
+   header's left edge. */
 @media (max-width: 50rem) {
-  .hero,
-  .note.home-news,
-  .fig1-section {
+  .hero {
     width: auto;
     margin-left: 0;
   }
 }
 
 .fig1 { margin: 0; }
+
+/* research.html: Figure 1 sits inside the Module 1 card, narrower than the
+   old home-page breakout, so its rows stay in one column and its headline
+   steps down beside the card's own title. */
+.pub .fig1 { margin: 1.5rem 0; }
+.pub .fig1-cols { grid-template-columns: minmax(0, 1fr); }
+.pub .fig1-headline { font-size: 1.25rem; }
 
 .fig1-headline,
 .fig1-hint,
@@ -1413,6 +1350,36 @@ main {
   .stat-cards { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* index.html: three stat tiles, each a link to its page, one fill per
+   output (coral = Module 1, sun = Baseline, teal = Toolkit). The whole
+   tile is the link, so its focus ring is drawn inside the card's
+   overflow: hidden. */
+.stat-cards.stat-cards--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (max-width: 48rem) {
+  .stat-cards.stat-cards--3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+.stat-cards .card.stat-card--coral { background: var(--coral); border-color: var(--coral); }
+.stat-cards .card.stat-card--teal { background: var(--teal); border-color: var(--teal); }
+
+.stat-card__link,
+.stat-card__link:hover { color: var(--ink); text-decoration: none; }
+
+.stat-card__link .stat-card__cap { display: block; }
+
+.stat-card__link:focus-visible { outline-offset: -5px; }
+
+/* index.html: each card's published output, under its arrow link. */
+.card .card__out {
+  flex: 0 0 auto;
+  margin: 0.7rem 0 0;
+  font-size: 0.93rem;
+}
+
+/* index.html: the link from the three newest Updates to updates.html. */
+.updates__all { margin: 1.1rem 0 0; }
+
 /* baseline-2026.html: the Quick Start line under the six indicators keeps
    the figure that follows at the same distance the stat tiles did, and the
    Bright Spot callout gets room before the download button. */
@@ -1996,6 +1963,12 @@ main {
   margin-left: 0.375rem;
   font-size: 0.9375rem;
   font-weight: 700;
+}
+
+/* toolkit.html: the NPOpedia line under Tool 1's downloads. */
+.tool__also {
+  margin: 1rem 0 0;
+  font-size: 0.9375rem;
 }
 
 @media (max-width: 40rem) {
